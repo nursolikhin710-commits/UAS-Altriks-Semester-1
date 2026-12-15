@@ -493,7 +493,7 @@ else:
         "Seluruh elemen pivot pada diagonal utama U bernilai tak-nol sehingga A non-singular (det(A) = −5)."
     )
 
-    st.subheader("2. Nilai Singular (SVD) & Pseudoinvers Moore–Penrose (A⁺)")
+    st.subheader("2. Nilai Singular (SVD) & Pseudoinvers (A⁺)")
     ATA = A.T @ A
     eig_ATA = np.linalg.eigvalsh(ATA)[::-1]
     _, S_svd, _ = np.linalg.svd(A)
@@ -512,7 +512,7 @@ else:
             use_container_width=True,
         )
     with ks2:
-        st.write("**Pseudoinvers Moore–Penrose A⁺ = VΣ⁺Uᵀ = A⁻¹**")
+        st.write("**Pseudoinvers A⁺ = VΣ⁺Uᵀ = A⁻¹**")
         st.dataframe(
             pd.DataFrame(np.round(A_pinv, 4), columns=NAMA_PERSAMAAN, index=NAMA_VARIABEL),
             use_container_width=True,
